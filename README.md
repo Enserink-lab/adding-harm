@@ -79,3 +79,9 @@ Each workbook has a title row, a row of notes and then a header row. The main sh
   and CIs), `Fig4C Rate` (frame records and harmful trials by period).
 - `Table_S7_source_data_appendix_figures_S3-S5.xlsx`: backbone delivery, abstract coding and
   detection of harm.
+
+## Licence
+
+The code and data in this repository are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0; see `LICENSE`). You may share and adapt them for any purpose,
+provided you give appropriate credit and indicate any changes.
