@@ -29,7 +29,7 @@ python analysis/reproduce.py --check
 
 The script prints each statistic with a short key, writes `results/numbers.json`, and
 with `--check` compares every value with `analysis/expected.json`. The last line should read
-`Checked 159 values against the manuscript: 159 match`. It runs in a few seconds.
+`Checked 169 values against the manuscript: 169 match`. It runs in a few seconds.
 
 Versions used: Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5, statsmodels 0.15.0, openpyxl 3.1.5.
 
@@ -43,7 +43,8 @@ Versions used: Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5, statsmod
 | 4. Blinded comparison: any sign, Mantel–Haenszel odds ratio, area under the curve, all 28 tests of individual signs with Bonferroni adjustment, narrow trials | Figure 5; appendix Methods S2 |
 | 5. Backbone delivery, abstract reporting, how harm became apparent | Appendix figures S3–S5 |
 | 6. Chapman capture–recapture estimate | Appendix S3.5 |
-| 7. Chance findings: share of phase 3 add-on trial reports that were harmful, number expected by chance, and the p-curve of the qualifying hazard ratios | Findings; appendix S3.7 |
+| 7. Chance findings: share of phase 3 add-on trial reports that were harmful, number expected by chance, and the p-curve of the qualifying hazard ratios, including a post hoc split by whether the harm was explained | Findings; appendix S3.7 |
+| 8. Reason for early stopping: trials stopped, closed or unblinded early, by the reason stated in the report | Discussion; appendix S1.8; appendix table S3 |
 
 Notes on methods:
 

@@ -171,3 +171,17 @@ pcurve.broad                                               {'n': 44, 'p<0.01': 7
 pcurve.phase3                                              {'n': 38, 'p<0.01': 12, 'pct<0.01': 32.0, 'p<0.025': 22, 'pct<0.025': 58.0, 'stouffer_p': 0.0021, 'binomial_p': 0.21}
 pcurve.phase2                                              {'n': 31, 'p<0.01': 7, 'pct<0.01': 23.0, 'p<0.025': 17, 'pct<0.025': 55.0, 'stouffer_p': 0.58, 'binomial_p': 0.36}
 pcurve.overall_survival                                    {'n': 40, 'p<0.01': 11, 'pct<0.01': 28.0, 'p<0.025': 22, 'pct<0.025': 55.0, 'stouffer_p': 0.033, 'binomial_p': 0.32}
+pcurve.unexplained                                         {'n': 16, 'p<0.01': 4, 'pct<0.01': 25.0, 'p<0.025': 8, 'pct<0.025': 50.0, 'stouffer_p': 0.53, 'binomial_p': 0.6}
+pcurve.explained                                           {'n': 53, 'p<0.01': 15, 'pct<0.01': 28.0, 'p<0.025': 31, 'pct<0.025': 58.0, 'stouffer_p': 0.01, 'binomial_p': 0.14}
+
+=== 8. Reason for early stopping ===
+stop.none_reported                                         [51, 25]   # all, phase 3 tier
+stop.ended_after_primary_analysis                          [7, 3]
+stop.early_any_reason                                      [62, 36]
+stop.worse_outcome                                         [40, 28]
+stop.worse_outcome_and_futility                            [7, 2]
+stop.futility_alone                                        [14, 6]
+stop.other_alone                                           [8, 2]
+stop.figS5_deaths_with_worse_outcome                       [26, 26]
+
+Checked 169 values against the manuscript: 169 match

@@ -412,6 +412,7 @@ def chance() -> None:
     put("chance.expected_if_two_thirds_inert", [int(round(0.025 * x * 2 / 3)) for x in tot])
 
     # (c) Distribution of the qualifying results (p-curve).
+    PATTERN = dict(zip(T["Trial"].astype(str).str.strip(), T["Pattern of harm"]))
     f = FOREST.copy()
     rows = []
     for _, r in f.iterrows():
@@ -422,6 +423,7 @@ def chance() -> None:
         z = z_from_ci(hr, lo_, hi_, 95.0 if math.isnan(level) else level)
         rows.append({"trial": r["Trial"], "phase3": str(r["Section"]).startswith("Phase 3"),
                      "narrow": str(r[col(f, "Narrow")]).lower() == "yes", "endpoint": r["Endpoint"],
+                     "pattern": PATTERN[str(r["Trial"]).strip()],
                      "hr": hr, "ci_low": lo_, "ci_high": hi_, "ci_level": level, "z": z,
                      "p_two_sided": 2 * (1 - stats.norm.cdf(z))})
     z = pd.DataFrame(rows)
@@ -451,6 +453,41 @@ def chance() -> None:
     curve("phase3", sig[sig.phase3])
     curve("phase2", sig[~sig.phase3])
     curve("overall_survival", sig[sig.endpoint == "OS"])
+    # Post hoc split (1 December 2026): trials without an apparent explanation for
+    # the harm against trials with an identified pattern.
+    curve("unexplained", sig[sig.pattern == "Unexplained"])
+    curve("explained", sig[sig.pattern != "Unexplained"])
+
+
+# --------------------------------------------------------------------------
+# 8. Reason for early stopping (table S3; Discussion; appendix S1.8)
+# --------------------------------------------------------------------------
+def stopping() -> None:
+    section("8. Reason for early stopping")
+    reason = T3[col(T3, "Reason for early stopping")].astype(str).str.strip()
+    worse = reason.str.contains("worse outcome with the add-on", case=False)
+    futility = reason.str.contains("futility", case=False)
+    none = reason == "None reported"
+    after_primary = reason.str.startswith("None; study ended after the primary analysis")
+    other_only = reason.str.startswith("Other") & ~worse
+    early = ~none & ~after_primary
+    assert int(none.sum() + after_primary.sum() + worse.sum() + (futility & ~worse).sum() + other_only.sum()) == len(T3)
+    p3 = T3.tier == 3
+
+    def both(mask) -> list[int]:
+        return [int(mask.sum()), int((mask & p3).sum())]
+
+    put("stop.none_reported", both(none), "all, phase 3 tier")
+    put("stop.ended_after_primary_analysis", both(after_primary))
+    put("stop.early_any_reason", both(early))
+    put("stop.worse_outcome", both(worse))
+    put("stop.worse_outcome_and_futility", both(worse & futility))
+    put("stop.futility_alone", both(futility & ~worse))
+    put("stop.other_alone", both(other_only))
+    # every trial that figure S5 shows as stopped for excess deaths gives a worse outcome as the reason
+    how = dict(zip(S5F["Trial"].astype(str).str.strip(), S5F["How the harm became apparent"]))
+    deaths = T3["Trial"].astype(str).str.strip().map(how).str.startswith("Stopped early")
+    put("stop.figS5_deaths_with_worse_outcome", [int((deaths & worse).sum()), int(deaths.sum())])
 
 
 def main() -> int:
@@ -458,7 +495,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="compare with analysis/expected.json")
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
-    landscape(); hazard_ratios(); rates(); blinded(); reporting(); capture_recapture(); chance()
+    landscape(); hazard_ratios(); rates(); blinded(); reporting(); capture_recapture(); chance(); stopping()
     (OUT / "numbers.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if not args.check:
         return 0
