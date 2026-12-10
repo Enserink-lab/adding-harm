@@ -1,467 +1,467 @@
 {
- "trials.total": 120,
- "trials.phase2": 56,
- "trials.phase3": 64,
- "narrow.total": 37,
- "narrow.phase3": 22,
- "broad.total": 83,
- "narrow.harm_on_primary": 35,
- "primary.harm_yes": 62,
- "primary.harm_no_or_unclear": 58,
- "basis.A": 94,
- "basis.B_only": 15,
- "basis.A_and_B": 11,
- "table1.narrow": [
-  37,
-  22
- ],
- "table1.broad": [
-  83,
-  42
- ],
- "broad.nonprimary": 40,
- "table1.nonprimary": [
-  40,
-  17
- ],
- "broad.deaths_only": 15,
- "table1.deaths_only": [
-  15,
-  12
- ],
- "broad.interim": 14,
- "table1.interim": [
-  14,
-  11
- ],
- "broad.ci_80_90": 6,
- "table1.ci_80_90": [
-  6,
-  0
- ],
- "broad.other_uncertain": 19,
- "table1.other_uncertain": [
-  19,
-  6
- ],
- "trials.without_80_90_ci": 114,
- "mixed.benefit_other_endpoint": 8,
- "table1.mixed": [
-  8,
-  6
- ],
- "mixed.all_broad": true,
- "registry_only": 13,
- "patients.randomised": 40041,
- "patients.trials_with_arm_sizes": 115,
- "patients.compared_arms": 35396,
- "patients.addon_arms": 18114,
- "patients.addon_since_2010": 13344,
- "patients.addon_since_2010_pct": 73.7,
- "size.median_phase2": 110.0,
- "size.median_phase3": 349.0,
- "size.phase3_under_200": 10,
- "classes.total": 36,
- "classes.single_trial": 17,
- "class.Cytotoxic intensification": 19,
- "class.Anti-angiogenic": 11,
- "class.Supportive or repurposed": 10,
- "class.Anti-EGFR antibody": 9,
- "class.Cytokine or immunostimulant": 8,
- "class.PI3K/AKT/mTOR or SRC inhibitor": 8,
- "class.Immune checkpoint or co-stimulatory antibody": 6,
- "class.Apoptosis (BCL-2, IAP)": 5,
- "class.IGF-1R inhibitor": 5,
- "backbone.chemo_containing": 93,
- "backbone.chemo_pct_ci": [
-  78.0,
-  69.0,
-  84.0
- ],
- "pattern.Toxicity compromises the backbone": [
-  43,
-  22
- ],
- "pattern.Pharmacological or biological antagonism": [
-  16,
-  11
- ],
- "pattern.Add-on with little standalone activity": [
-  13,
-  7
- ],
- "pattern.Wrong population or setting": [
-  6,
-  6
- ],
- "pattern.Supportive or repurposed adjunct": [
-  7,
-  6
- ],
- "pattern.Immune interaction": [
-  5,
-  3
- ],
- "pattern.Unexplained": [
-  30,
-  9
- ],
- "unexplained.broad": 23,
- "unexplained.phase2": 21,
- "pretrial.phase3_assessed": 64,
- "pretrial.none_found": 9,
- "pretrial.with_weakness": 55,
- "pretrial.with_weakness_pct": 86.0,
- "hr.trials": 76,
- "hr.overall_survival": 43,
- "hr.not_plotted": 44,
- "hr.median_phase3": 1.44,
- "hr.median_phase2": 1.73,
- "hr.range": [
-  1.18,
-  3.8
- ],
- "hr.narrow_trials": [
-  26,
-  16
- ],
- "hr.narrow_median_phase3": [
-  1.46,
-  15
- ],
- "hr.narrow_median_phase2": [
-  1.88,
-  11
- ],
- "later.estimates": 5,
- "later.median_phase3_after": [
-  1.44,
-  1.39,
-  38
- ],
- "later.median_phase2_after": [
-  1.73,
-  1.73,
-  38
- ],
- "years.before_1995": 11,
- "years.1995_2004": 8,
- "years.2005_2014": 33,
- "years.since_2015": 68,
- "hr_reported.before_2005": [
-  2,
-  19
- ],
- "hr_reported.from_2005": [
-  74,
-  101
- ],
- "frame.records": 9250,
- "frame.harmful_phase3": 50,
- "frame.narrow_phase3": 19,
- "rate.Up to 2004": [
-  5.2,
-  1.9,
-  11.2
- ],
- "rate.2005–2012": [
-  7.3,
-  3.9,
-  12.6
- ],
- "rate.2013–2018": [
-  4.9,
-  2.4,
-  8.8
- ],
- "rate.2019–2026": [
-  4.9,
-  3.0,
-  7.6
- ],
- "rate.trend_all": [
-  0.92,
-  0.71,
-  1.19,
-  0.52
- ],
- "rate.trend_narrow": [
-  0.74,
-  0.5,
-  1.1,
-  0.14
- ],
- "blind.Harmful.n": 54,
- "blind.Harmful.any_sign": [
-  52,
-  96.0
- ],
- "blind.Harmful.two_or_more": [
-  32,
-  59.0
- ],
- "blind.Harmful.mean_signs": 1.83,
- "blind.Harmful.recognised": 47,
- "blind.Neutral.n": 118,
- "blind.Neutral.any_sign": [
-  115,
-  97.0
- ],
- "blind.Neutral.two_or_more": [
-  70,
-  59.0
- ],
- "blind.Neutral.mean_signs": 1.83,
- "blind.Neutral.recognised": 101,
- "blind.Successful.n": 118,
- "blind.Successful.any_sign": [
-  112,
-  95.0
- ],
- "blind.Successful.two_or_more": [
-  76,
-  64.0
- ],
- "blind.Successful.mean_signs": 1.82,
- "blind.Successful.recognised": 104,
- "blind.mh_or_any_sign": [
-  1.4,
-  0.3,
-  6.8
- ],
- "blind.auc": [
-  0.49,
-  0.4,
-  0.57
- ],
- "blind.auc_bootstrap_ci": [
-  0.4,
-  0.57
- ],
- "blind.auc_half": [
-  0.53,
-  0.43,
-  0.63
- ],
- "blind.auc_half_bootstrap_ci": [
-  0.44,
-  0.63
- ],
- "blind.tests_run": 28,
- "blind.weak_standalone.counts": [
-  19,
-  54,
-  9,
-  118
- ],
- "blind.weak_standalone.or_ci": [
-  6.5,
-  2.5,
-  17.9
- ],
- "blind.weak_standalone.p": 2.3e-05,
- "blind.weak_standalone.p_bonferroni": 0.0007,
- "blind.significant_after_bonferroni": 1,
- "blind.significant_unadjusted": 1,
- "blind.weak_standalone.neutral": [
-  27,
-  118,
-  0.098
- ],
- "blind.narrow_scored": 19,
- "blind.narrow.weak_standalone": [
-  8,
-  19
- ],
- "blind.narrow.or_ci": [
-  8.6,
-  2.4,
-  31.4
- ],
- "blind.narrow.p": 0.0004,
- "blind.narrow.p_bonferroni": 0.01,
- "delivery.yes": 74,
- "delivery.includes add-on only": 19,
- "delivery.pooled only": 5,
- "delivery.no": 22,
- "delivery.amount_lower.toxicity": [
-  20,
-  23
- ],
- "delivery.loss_more.toxicity": [
-  18,
-  19
- ],
- "delivery.amount_lower.other": [
-  11,
-  28
- ],
- "delivery.loss_more.other": [
-  14,
-  20
- ],
- "abstracts.total": 108,
- "abstracts.no_harm_conclusion": 58,
- "abstracts.favourable_statement": 30,
- "abstracts.no_conclusion": 2,
- "detect.final_analysis": 83,
- "detect.stopped_for_deaths": 26,
- "detect.interim": 11,
- "detect.before_final": 37,
- "chapman.inputs": [
-  82,
-  76,
-  56
- ],
- "chapman.estimate_ci": [
-  111.1,
-  102.9,
-  119.4
- ],
- "chapman.missed_ci": [
-  9,
-  1,
-  17
- ],
- "chance.pilot": [
-  25,
-  160
- ],
- "chance.addon_reports_non_harmful": [
-  1290,
-  760,
-  1820
- ],
- "chance.addon_reports": [
-  1340,
-  810,
-  1870
- ],
- "chance.harmful_share_pct": [
-  3.7,
-  2.7,
-  6.1
- ],
- "chance.narrow_share_pct": [
-  1.4,
-  1.0,
-  2.4
- ],
- "chance.expected_if_all_inert": [
-  34,
-  20,
-  47
- ],
- "chance.expected_if_two_thirds_inert": [
-  22,
-  14,
-  31
- ],
- "pcurve.hr_with_ci": 75,
- "pcurve.significant_95": 69,
- "pcurve.below_threshold": 6,
- "pcurve.all": {
-  "n": 69,
-  "p<0.01": 19,
-  "pct<0.01": 28.0,
-  "p<0.025": 39,
-  "pct<0.025": 57.0,
-  "stouffer_p": 0.023,
-  "binomial_p": 0.17
- },
- "pcurve.narrow": {
-  "n": 25,
-  "p<0.01": 12,
-  "pct<0.01": 48.0,
-  "p<0.025": 19,
-  "pct<0.025": 76.0,
-  "stouffer_p": 0.00012,
-  "binomial_p": 0.0073
- },
- "pcurve.broad": {
-  "n": 44,
-  "p<0.01": 7,
-  "pct<0.01": 16.0,
-  "p<0.025": 20,
-  "pct<0.025": 45.0,
-  "stouffer_p": 0.61,
-  "binomial_p": 0.77
- },
- "pcurve.phase3": {
-  "n": 38,
-  "p<0.01": 12,
-  "pct<0.01": 32.0,
-  "p<0.025": 22,
-  "pct<0.025": 58.0,
-  "stouffer_p": 0.0021,
-  "binomial_p": 0.21
- },
- "pcurve.phase2": {
-  "n": 31,
-  "p<0.01": 7,
-  "pct<0.01": 23.0,
-  "p<0.025": 17,
-  "pct<0.025": 55.0,
-  "stouffer_p": 0.58,
-  "binomial_p": 0.36
- },
- "pcurve.overall_survival": {
-  "n": 40,
-  "p<0.01": 11,
-  "pct<0.01": 28.0,
-  "p<0.025": 22,
-  "pct<0.025": 55.0,
-  "stouffer_p": 0.033,
-  "binomial_p": 0.32
- },
- "pcurve.unexplained": {
-  "n": 16,
-  "p<0.01": 4,
-  "pct<0.01": 25.0,
-  "p<0.025": 8,
-  "pct<0.025": 50.0,
-  "stouffer_p": 0.53,
-  "binomial_p": 0.6
- },
- "pcurve.explained": {
-  "n": 53,
-  "p<0.01": 15,
-  "pct<0.01": 28.0,
-  "p<0.025": 31,
-  "pct<0.025": 58.0,
-  "stouffer_p": 0.01,
-  "binomial_p": 0.14
- },
- "stop.none_reported": [
-  51,
-  25
- ],
- "stop.ended_after_primary_analysis": [
-  7,
-  3
- ],
- "stop.early_any_reason": [
-  62,
-  36
- ],
- "stop.worse_outcome": [
-  40,
-  28
- ],
- "stop.worse_outcome_and_futility": [
-  7,
-  2
- ],
- "stop.futility_alone": [
-  14,
-  6
- ],
- "stop.other_alone": [
-  8,
-  2
- ],
- "stop.figS5_deaths_with_worse_outcome": [
-  26,
-  26
- ]
+  "trials.total": 120,
+  "trials.phase2": 56,
+  "trials.phase3": 64,
+  "narrow.total": 37,
+  "narrow.phase3": 22,
+  "broad.total": 83,
+  "narrow.harm_on_primary": 35,
+  "primary.harm_yes": 62,
+  "primary.harm_no_or_unclear": 58,
+  "basis.A": 94,
+  "basis.B_only": 15,
+  "basis.A_and_B": 11,
+  "table1.narrow": [
+    37,
+    22
+  ],
+  "table1.broad": [
+    83,
+    42
+  ],
+  "broad.nonprimary": 40,
+  "table1.nonprimary": [
+    40,
+    17
+  ],
+  "broad.deaths_only": 15,
+  "table1.deaths_only": [
+    15,
+    12
+  ],
+  "broad.interim": 14,
+  "table1.interim": [
+    14,
+    11
+  ],
+  "broad.ci_80_90": 6,
+  "table1.ci_80_90": [
+    6,
+    0
+  ],
+  "broad.other_uncertain": 19,
+  "table1.other_uncertain": [
+    19,
+    6
+  ],
+  "trials.without_80_90_ci": 114,
+  "mixed.benefit_other_endpoint": 8,
+  "table1.mixed": [
+    8,
+    6
+  ],
+  "mixed.all_broad": true,
+  "registry_only": 13,
+  "patients.randomised": 40041,
+  "patients.trials_with_arm_sizes": 115,
+  "patients.compared_arms": 35396,
+  "patients.addon_arms": 18114,
+  "patients.addon_since_2010": 13344,
+  "patients.addon_since_2010_pct": 73.7,
+  "size.median_phase2": 110.0,
+  "size.median_phase3": 349.0,
+  "size.phase3_under_200": 10,
+  "classes.total": 36,
+  "classes.single_trial": 17,
+  "class.Cytotoxic intensification": 19,
+  "class.Anti-angiogenic": 11,
+  "class.Supportive or repurposed": 10,
+  "class.Anti-EGFR antibody": 9,
+  "class.Cytokine or immunostimulant": 8,
+  "class.PI3K/AKT/mTOR or SRC inhibitor": 8,
+  "class.Immune checkpoint or co-stimulatory antibody": 6,
+  "class.Apoptosis (BCL-2, IAP)": 5,
+  "class.IGF-1R inhibitor": 5,
+  "backbone.chemo_containing": 93,
+  "backbone.chemo_pct_ci": [
+    78.0,
+    69.0,
+    84.0
+  ],
+  "pattern.Toxicity compromises the backbone": [
+    43,
+    22
+  ],
+  "pattern.Pharmacological or biological antagonism": [
+    16,
+    11
+  ],
+  "pattern.Add-on with little standalone activity": [
+    13,
+    7
+  ],
+  "pattern.Wrong population or setting": [
+    6,
+    6
+  ],
+  "pattern.Supportive or repurposed adjunct": [
+    7,
+    6
+  ],
+  "pattern.Immune interaction": [
+    5,
+    3
+  ],
+  "pattern.Unexplained": [
+    30,
+    9
+  ],
+  "unexplained.broad": 23,
+  "unexplained.phase2": 21,
+  "pretrial.phase3_assessed": 64,
+  "pretrial.none_found": 9,
+  "pretrial.with_weakness": 55,
+  "pretrial.with_weakness_pct": 86.0,
+  "hr.trials": 76,
+  "hr.overall_survival": 43,
+  "hr.not_plotted": 44,
+  "hr.median_phase3": 1.44,
+  "hr.median_phase2": 1.73,
+  "hr.range": [
+    1.18,
+    3.8
+  ],
+  "hr.narrow_trials": [
+    26,
+    16
+  ],
+  "hr.narrow_median_phase3": [
+    1.46,
+    15
+  ],
+  "hr.narrow_median_phase2": [
+    1.88,
+    11
+  ],
+  "later.estimates": 5,
+  "later.median_phase3_after": [
+    1.44,
+    1.39,
+    38
+  ],
+  "later.median_phase2_after": [
+    1.73,
+    1.73,
+    38
+  ],
+  "years.before_1995": 11,
+  "years.1995_2004": 8,
+  "years.2005_2014": 33,
+  "years.since_2015": 68,
+  "hr_reported.before_2005": [
+    2,
+    19
+  ],
+  "hr_reported.from_2005": [
+    74,
+    101
+  ],
+  "frame.records": 9250,
+  "frame.harmful_phase3": 50,
+  "frame.narrow_phase3": 19,
+  "rate.Up to 2004": [
+    5.2,
+    1.9,
+    11.2
+  ],
+  "rate.2005–2012": [
+    7.3,
+    3.9,
+    12.6
+  ],
+  "rate.2013–2018": [
+    4.9,
+    2.4,
+    8.8
+  ],
+  "rate.2019–2026": [
+    4.9,
+    3.0,
+    7.6
+  ],
+  "rate.trend_all": [
+    0.92,
+    0.71,
+    1.19,
+    0.52
+  ],
+  "rate.trend_narrow": [
+    0.74,
+    0.5,
+    1.1,
+    0.14
+  ],
+  "blind.Harmful.n": 54,
+  "blind.Harmful.any_sign": [
+    52,
+    96.0
+  ],
+  "blind.Harmful.two_or_more": [
+    32,
+    59.0
+  ],
+  "blind.Harmful.mean_signs": 1.83,
+  "blind.Harmful.recognised": 47,
+  "blind.Neutral.n": 118,
+  "blind.Neutral.any_sign": [
+    115,
+    97.0
+  ],
+  "blind.Neutral.two_or_more": [
+    70,
+    59.0
+  ],
+  "blind.Neutral.mean_signs": 1.83,
+  "blind.Neutral.recognised": 101,
+  "blind.Successful.n": 118,
+  "blind.Successful.any_sign": [
+    112,
+    95.0
+  ],
+  "blind.Successful.two_or_more": [
+    76,
+    64.0
+  ],
+  "blind.Successful.mean_signs": 1.82,
+  "blind.Successful.recognised": 104,
+  "blind.mh_or_any_sign": [
+    1.4,
+    0.3,
+    6.8
+  ],
+  "blind.auc": [
+    0.49,
+    0.4,
+    0.57
+  ],
+  "blind.auc_bootstrap_ci": [
+    0.4,
+    0.57
+  ],
+  "blind.auc_half": [
+    0.53,
+    0.43,
+    0.63
+  ],
+  "blind.auc_half_bootstrap_ci": [
+    0.44,
+    0.63
+  ],
+  "blind.tests_run": 28,
+  "blind.weak_standalone.counts": [
+    19,
+    54,
+    9,
+    118
+  ],
+  "blind.weak_standalone.or_ci": [
+    6.5,
+    2.5,
+    17.9
+  ],
+  "blind.weak_standalone.p": 2.3e-05,
+  "blind.weak_standalone.p_bonferroni": 0.0007,
+  "blind.significant_after_bonferroni": 1,
+  "blind.significant_unadjusted": 1,
+  "blind.weak_standalone.neutral": [
+    27,
+    118,
+    0.098
+  ],
+  "blind.narrow_scored": 19,
+  "blind.narrow.weak_standalone": [
+    8,
+    19
+  ],
+  "blind.narrow.or_ci": [
+    8.6,
+    2.4,
+    31.4
+  ],
+  "blind.narrow.p": 0.0004,
+  "blind.narrow.p_bonferroni": 0.01,
+  "delivery.yes": 74,
+  "delivery.includes add-on only": 22,
+  "delivery.pooled only": 5,
+  "delivery.no": 19,
+  "delivery.amount_lower.toxicity": [
+    20,
+    23
+  ],
+  "delivery.loss_more.toxicity": [
+    18,
+    19
+  ],
+  "delivery.amount_lower.other": [
+    11,
+    28
+  ],
+  "delivery.loss_more.other": [
+    14,
+    20
+  ],
+  "abstracts.total": 108,
+  "abstracts.no_harm_conclusion": 58,
+  "abstracts.favourable_statement": 30,
+  "abstracts.no_conclusion": 2,
+  "detect.final_analysis": 82,
+  "detect.stopped_for_deaths": 26,
+  "detect.interim": 12,
+  "detect.before_final": 38,
+  "chapman.inputs": [
+    82,
+    76,
+    56
+  ],
+  "chapman.estimate_ci": [
+    111.1,
+    102.9,
+    119.4
+  ],
+  "chapman.missed_ci": [
+    9,
+    1,
+    17
+  ],
+  "chance.pilot": [
+    25,
+    160
+  ],
+  "chance.addon_reports_non_harmful": [
+    1290,
+    760,
+    1820
+  ],
+  "chance.addon_reports": [
+    1340,
+    810,
+    1870
+  ],
+  "chance.harmful_share_pct": [
+    3.7,
+    2.7,
+    6.1
+  ],
+  "chance.narrow_share_pct": [
+    1.4,
+    1.0,
+    2.4
+  ],
+  "chance.expected_if_all_inert": [
+    34,
+    20,
+    47
+  ],
+  "chance.expected_if_two_thirds_inert": [
+    22,
+    14,
+    31
+  ],
+  "pcurve.hr_with_ci": 75,
+  "pcurve.significant_95": 69,
+  "pcurve.below_threshold": 6,
+  "pcurve.all": {
+    "n": 69,
+    "p<0.01": 19,
+    "pct<0.01": 28.0,
+    "p<0.025": 39,
+    "pct<0.025": 57.0,
+    "stouffer_p": 0.023,
+    "binomial_p": 0.17
+  },
+  "pcurve.narrow": {
+    "n": 25,
+    "p<0.01": 12,
+    "pct<0.01": 48.0,
+    "p<0.025": 19,
+    "pct<0.025": 76.0,
+    "stouffer_p": 0.00012,
+    "binomial_p": 0.0073
+  },
+  "pcurve.broad": {
+    "n": 44,
+    "p<0.01": 7,
+    "pct<0.01": 16.0,
+    "p<0.025": 20,
+    "pct<0.025": 45.0,
+    "stouffer_p": 0.61,
+    "binomial_p": 0.77
+  },
+  "pcurve.phase3": {
+    "n": 38,
+    "p<0.01": 12,
+    "pct<0.01": 32.0,
+    "p<0.025": 22,
+    "pct<0.025": 58.0,
+    "stouffer_p": 0.0021,
+    "binomial_p": 0.21
+  },
+  "pcurve.phase2": {
+    "n": 31,
+    "p<0.01": 7,
+    "pct<0.01": 23.0,
+    "p<0.025": 17,
+    "pct<0.025": 55.0,
+    "stouffer_p": 0.58,
+    "binomial_p": 0.36
+  },
+  "pcurve.overall_survival": {
+    "n": 40,
+    "p<0.01": 11,
+    "pct<0.01": 28.0,
+    "p<0.025": 22,
+    "pct<0.025": 55.0,
+    "stouffer_p": 0.033,
+    "binomial_p": 0.32
+  },
+  "pcurve.unexplained": {
+    "n": 16,
+    "p<0.01": 4,
+    "pct<0.01": 25.0,
+    "p<0.025": 8,
+    "pct<0.025": 50.0,
+    "stouffer_p": 0.53,
+    "binomial_p": 0.6
+  },
+  "pcurve.explained": {
+    "n": 53,
+    "p<0.01": 15,
+    "pct<0.01": 28.0,
+    "p<0.025": 31,
+    "pct<0.025": 58.0,
+    "stouffer_p": 0.01,
+    "binomial_p": 0.14
+  },
+  "stop.none_reported": [
+    49,
+    24
+  ],
+  "stop.ended_after_primary_analysis": [
+    7,
+    3
+  ],
+  "stop.early_any_reason": [
+    64,
+    37
+  ],
+  "stop.worse_outcome": [
+    40,
+    28
+  ],
+  "stop.worse_outcome_and_futility": [
+    7,
+    2
+  ],
+  "stop.futility_alone": [
+    14,
+    6
+  ],
+  "stop.other_alone": [
+    10,
+    3
+  ],
+  "stop.figS5_deaths_with_worse_outcome": [
+    26,
+    26
+  ]
 }

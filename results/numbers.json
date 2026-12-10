@@ -281,9 +281,9 @@
  "blind.narrow.p": 0.0004,
  "blind.narrow.p_bonferroni": 0.01,
  "delivery.yes": 74,
- "delivery.includes add-on only": 19,
+ "delivery.includes add-on only": 22,
  "delivery.pooled only": 5,
- "delivery.no": 22,
+ "delivery.no": 19,
  "delivery.amount_lower.toxicity": [
   20,
   23
@@ -304,10 +304,10 @@
  "abstracts.no_harm_conclusion": 58,
  "abstracts.favourable_statement": 30,
  "abstracts.no_conclusion": 2,
- "detect.final_analysis": 83,
+ "detect.final_analysis": 82,
  "detect.stopped_for_deaths": 26,
- "detect.interim": 11,
- "detect.before_final": 37,
+ "detect.interim": 12,
+ "detect.before_final": 38,
  "chapman.inputs": [
   82,
   76,
@@ -433,16 +433,16 @@
   "binomial_p": 0.14
  },
  "stop.none_reported": [
-  51,
-  25
+  49,
+  24
  ],
  "stop.ended_after_primary_analysis": [
   7,
   3
  ],
  "stop.early_any_reason": [
-  62,
-  36
+  64,
+  37
  ],
  "stop.worse_outcome": [
   40,
@@ -457,8 +457,8 @@
   6
  ],
  "stop.other_alone": [
-  8,
-  2
+  10,
+  3
  ],
  "stop.figS5_deaths_with_worse_outcome": [
   26,
