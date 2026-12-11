@@ -19,6 +19,11 @@ the main text and the supplementary appendix from the appendix tables.
 | `results/` | Output of the last run (`numbers.json`, `console_output.txt`, two CSV files) |
 | `requirements.txt` | Package versions used |
 
+The file names keep the original appendix numbering (tables S1–S7); in the manuscript these are
+eTables 1–7. The labels inside `Table_S6_Source_data_figures.xlsx` follow the manuscript: the flow
+diagram is eFigure 1 and the main figures are Figures 1–4. The table below and the comments in the
+code still use the earlier numbering, in which these were figure 1 and figures 2–5.
+
 ## How to run
 
 ```bash
@@ -76,8 +81,8 @@ Each workbook has a title row, a row of notes and then a header row. The main sh
   evidence strength and the reason for a broad label, pattern of harm, pretrial evidence).
 - `Table_S4_blinded_warning_signs.xlsx`, sheet `Trials`: one row per scored design card
   (group, period, backbone and the seven warning signs scored `yes`, `possible`, `no` or `na`).
-- `Table_S6_Source_data_figures.xlsx`: sheet `Trials` (master table), `Fig3 Forest` (hazard ratios
-  and CIs), `Fig4C Rate` (frame records and harmful trials by period).
+- `Table_S6_Source_data_figures.xlsx`: sheet `Trials` (master table), `Fig2 Forest` (hazard ratios
+  and CIs), `Fig3C Rate` (frame records and harmful trials by period).
 - `Table_S7_source_data_appendix_figures_S3-S5.xlsx`: backbone delivery, abstract coding and
   detection of harm.
 

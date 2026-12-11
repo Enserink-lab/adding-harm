@@ -59,9 +59,9 @@ def section(title: str) -> None:
 # --------------------------------------------------------------------------
 T = read_sheet(S6, "Trials", "Trial")            # one row per included trial
 T3 = read_sheet(S3, 0, "No.")                    # Table S3
-FOREST = read_sheet(S6, "Fig3 Forest", "Section")
+FOREST = read_sheet(S6, "Fig2 Forest", "Section")
 FOREST = FOREST[FOREST["HR"].map(num).notna()].reset_index(drop=True)   # drop footnote rows
-RATE = read_sheet(S6, "Fig4C Rate", "Period")
+RATE = read_sheet(S6, "Fig3C Rate", "Period")
 K = read_sheet(S4, "Trials", "Card")             # blinded comparison
 DELIV = read_sheet(S7, "FigS3_trials", "Trial")
 ABS = read_sheet(S7, "FigS4_coding", "ID")
