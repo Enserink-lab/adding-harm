@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Recompute the statistics reported in 'Adding harm' from the appendix workbooks.
+"""Recompute the statistics reported in 'Adding harm' from the supplementary workbooks.
 
 Usage:
     python analysis/reproduce.py            # print every statistic, write results/
     python analysis/reproduce.py --check    # also compare with analysis/expected.json
 
-Each block names the place in the manuscript or appendix where the number is used.
+Each block names the place in the manuscript or supplement where the number is used.
 Nothing here calls a language model; the AI-assisted steps (search, screening,
-extraction, blinded scoring) are documented in the appendix and their outputs
+extraction, blinded scoring) are documented in the supplement and their outputs
 are the workbooks in data/.
 """
 from __future__ import annotations
@@ -58,14 +58,14 @@ def section(title: str) -> None:
 # Data
 # --------------------------------------------------------------------------
 T = read_sheet(S6, "Trials", "Trial")            # one row per included trial
-T3 = read_sheet(S3, 0, "No.")                    # Table S3
+T3 = read_sheet(S3, 0, "No.")                    # eTable 3
 FOREST = read_sheet(S6, "Fig2 Forest", "Section")
 FOREST = FOREST[FOREST["HR"].map(num).notna()].reset_index(drop=True)   # drop footnote rows
 RATE = read_sheet(S6, "Fig3C Rate", "Period")
 K = read_sheet(S4, "Trials", "Card")             # blinded comparison
-DELIV = read_sheet(S7, "FigS3_trials", "Trial")
-ABS = read_sheet(S7, "FigS4_coding", "ID")
-S5F = read_sheet(S7, "FigS5_trials", "Trial")
+DELIV = read_sheet(S7, "eFig4_trials", "Trial")
+ABS = read_sheet(S7, "eFig5_coding", "ID")
+S5F = read_sheet(S7, "eFig6_trials", "Trial")
 
 T["tier"] = T["Phase tier"].map(tier)
 T["year"] = T["Year"].map(num)
@@ -78,7 +78,7 @@ assert len(T) == len(T3) == 120
 
 
 # --------------------------------------------------------------------------
-# 1. The included trials (Findings, first two paragraphs; table 1)
+# 1. The included trials (Results, first two paragraphs; Table 1)
 # --------------------------------------------------------------------------
 def landscape() -> None:
     section("1. Included trials")
@@ -97,7 +97,7 @@ def landscape() -> None:
     put("basis.B_only", int((basis == "B").sum()))
     put("basis.A_and_B", int((basis == "A+B").sum()))
 
-    # Reasons for the broad label, from the free-text column of Table S3.
+    # Reasons for the broad label, from the free-text column of eTable 3.
     # A trial can have more than one reason. Fragments are split on semicolons
     # outside parentheses.
     reason = col(T3, "Reason for broad")
@@ -118,7 +118,7 @@ def landscape() -> None:
         return any(not any(re.search(p, f, re.I) for p in pats.values())
                    and not re.search(not_a_reason, f, re.I) for f in fragments(s))
 
-    # counts for table 1: all trials, then phase 3 tier
+    # counts for Table 1: all trials, then phase 3 tier
     put("table1.narrow", [int((T3["Evidence strength"] == "Narrow").sum()),
                           int(((T3["Evidence strength"] == "Narrow") & (T3.tier == 3)).sum())])
     put("table1.broad", [len(broad), int((broad.tier == 3).sum())])
@@ -179,7 +179,7 @@ def landscape() -> None:
 
 
 # --------------------------------------------------------------------------
-# 2. Hazard ratios (figure 3) and timeline (figure 4A-B)
+# 2. Hazard ratios (Figure 2) and timeline (Figure 3A-B)
 # --------------------------------------------------------------------------
 def hazard_ratios() -> None:
     section("2. Hazard ratios and timeline")
@@ -195,7 +195,7 @@ def hazard_ratios() -> None:
     put("hr.narrow_median_phase3", [rnd(nar.hr[nar.tier == 3].median()), int((nar.tier == 3).sum())])
     put("hr.narrow_median_phase2", [rnd(nar.hr[nar.tier == 2].median()), int((nar.tier == 2).sum())])
 
-    # Later, more mature estimates replace the qualifying ones (appendix S3.3)
+    # Later, more mature estimates replace the qualifying ones (eMethods 3.3)
     f = FOREST.copy()
     f["hr"] = f["HR"].map(num)
     f["later"] = f[col(f, "Later HR")].map(num)
@@ -215,7 +215,7 @@ def hazard_ratios() -> None:
 
 
 # --------------------------------------------------------------------------
-# 3. Harmful trials per 1000 frame records (figure 4C; appendix S3.2)
+# 3. Harmful trials per 1000 frame records (Figure 3C; eMethods 3.2)
 # --------------------------------------------------------------------------
 def poisson_rr(counts: np.ndarray, exposure: np.ndarray) -> tuple[float, float, float, float]:
     """Poisson regression of count on period (0-3) with log(exposure) as offset.
@@ -244,7 +244,7 @@ def rates() -> None:
 
 
 # --------------------------------------------------------------------------
-# 4. Blinded comparison (figure 5; appendix Methods S2)
+# 4. Blinded comparison (Figure 4A-B; eMethods 2)
 # --------------------------------------------------------------------------
 SIGNS = list(K.columns[10:17])
 
@@ -331,7 +331,7 @@ def blinded() -> None:
 
 
 # --------------------------------------------------------------------------
-# 5. Backbone delivery, abstracts and how harm became apparent (appendix figures S3-S5)
+# 5. Backbone delivery, abstracts and how harm became apparent (eFigures 4-6)
 # --------------------------------------------------------------------------
 def reporting() -> None:
     section("5. Backbone delivery, abstracts, detection")
@@ -361,7 +361,7 @@ def reporting() -> None:
 
 
 # --------------------------------------------------------------------------
-# 6. Trials missed by both searches (appendix S3.5)
+# 6. Trials missed by both searches (eMethods 3.5)
 # --------------------------------------------------------------------------
 def chapman(n1: int, n2: int, m: int) -> tuple[float, float, float]:
     est = (n1 + 1) * (n2 + 1) / (m + 1) - 1
@@ -371,7 +371,7 @@ def chapman(n1: int, n2: int, m: int) -> tuple[float, float, float]:
 
 def capture_recapture() -> None:
     section("6. Capture-recapture")
-    main, supp, both = 82, 76, 56      # counts stated in appendix S3.5
+    main, supp, both = 82, 76, 56      # counts stated in eMethods 3.5
     est, lo, hi = chapman(main, supp, both)
     put("chapman.inputs", [main, supp, both])
     put("chapman.estimate_ci", [rnd(est, 1), rnd(lo, 1), rnd(hi, 1)])
@@ -380,13 +380,13 @@ def capture_recapture() -> None:
 
 
 # --------------------------------------------------------------------------
-# 7. Chance findings (appendix S3.7)
+# 7. Chance findings (eMethods 3.7)
 # --------------------------------------------------------------------------
 def chance() -> None:
     section("7. Chance findings")
     # (a) Share of phase 3 add-on trial reports that were harmful.
-    # Pilot sample of the frame without the harmful trials (appendix Methods S2,
-    # deviation 1; S3.1): 40 records per publication period in fixed random order,
+    # Pilot sample of the frame without the harmful trials (eMethods 2,
+    # deviation 1; eMethods 3.1): 40 records per publication period in fixed random order,
     # of which 11, 3, 6 and 5 reported an eligible phase 3 add-on trial (secondary
     # reports excluded). The sample is stratified by period, so the number of such
     # reports in the frame is estimated period by period and summed.
@@ -460,7 +460,7 @@ def chance() -> None:
 
 
 # --------------------------------------------------------------------------
-# 8. Reason for early stopping (table S3; Discussion; appendix S1.8)
+# 8. Reason for early stopping (eTable 3; eAppendix 6; eMethods 1.8)
 # --------------------------------------------------------------------------
 def stopping() -> None:
     section("8. Reason for early stopping")
@@ -484,7 +484,7 @@ def stopping() -> None:
     put("stop.worse_outcome_and_futility", both(worse & futility))
     put("stop.futility_alone", both(futility & ~worse))
     put("stop.other_alone", both(other_only))
-    # every trial that figure S5 shows as stopped for excess deaths gives a worse outcome as the reason
+    # every trial that eFigure 6 shows as stopped for excess deaths gives a worse outcome as the reason
     how = dict(zip(S5F["Trial"].astype(str).str.strip(), S5F["How the harm became apparent"]))
     deaths = T3["Trial"].astype(str).str.strip().map(how).str.startswith("Stopped early")
     put("stop.figS5_deaths_with_worse_outcome", [int((deaths & worse).sum()), int(deaths.sum())])

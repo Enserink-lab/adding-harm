@@ -1,6 +1,6 @@
 """Shared helpers: table loading and small statistical functions.
 
-All inputs are the appendix workbooks in ../data. Formula cells in those
+All inputs are the supplementary workbooks (eTables) in ../data. Formula cells in those
 workbooks are not read; every statistic is recomputed here from the raw columns.
 """
 from __future__ import annotations
@@ -16,10 +16,10 @@ from scipy import stats
 from scipy.stats.contingency import odds_ratio
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-S3 = DATA / "Table_S3_included_trials.xlsx"
-S4 = DATA / "Table_S4_blinded_warning_signs.xlsx"
-S6 = DATA / "Table_S6_Source_data_figures.xlsx"
-S7 = DATA / "Table_S7_source_data_appendix_figures_S3-S5.xlsx"
+S3 = DATA / "eTable_3_included_trials.xlsx"
+S4 = DATA / "eTable_4_blinded_warning_signs.xlsx"
+S6 = DATA / "eTable_6_source_data_figures.xlsx"
+S7 = DATA / "eTable_7_source_data_eFigures_4-6.xlsx"
 
 
 def read_sheet(path: Path, sheet: str | int, header_first_cell: str) -> pd.DataFrame:
