@@ -2,7 +2,7 @@
 
 Code and data to reproduce the statistics in
 
-> Cancer trials in which an added drug worsened outcomes: a systematic review.
+> Cancer trials in which an add-on drug worsened outcomes: a systematic review.
 
 The review identified 120 randomised trials in which adding a drug to an anticancer
 backbone worsened outcomes. This repository recomputes every statistic reported in
