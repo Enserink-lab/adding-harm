@@ -51,8 +51,8 @@ class.Apoptosis (BCL-2, IAP)                               5
 class.IGF-1R inhibitor                                     5
 backbone.chemo_containing                                  93
 backbone.chemo_pct_ci                                      [78.0, 69.0, 84.0]
-pattern.Toxicity compromises the backbone                  [43, 22]   # all, phase 3 tier
-pattern.Pharmacological or biological antagonism           [16, 11]   # all, phase 3 tier
+pattern.Toxicity compromises the backbone                  [44, 23]   # all, phase 3 tier
+pattern.Pharmacological or biological antagonism           [15, 10]   # all, phase 3 tier
 pattern.Add-on with little standalone activity             [13, 7]   # all, phase 3 tier
 pattern.Wrong population or setting                        [6, 6]   # all, phase 3 tier
 pattern.Supportive or repurposed adjunct                   [7, 6]   # all, phase 3 tier
@@ -133,9 +133,9 @@ blind.narrow.p_bonferroni                                  0.01
 
 === 5. Backbone delivery, abstracts, detection ===
 delivery.yes                                               74
-delivery.includes add-on only                              19
+delivery.includes add-on only                              22
 delivery.pooled only                                       5
-delivery.no                                                22
+delivery.no                                                19
 delivery.amount_lower.toxicity                             [20, 23]
 delivery.loss_more.toxicity                                [18, 19]
 delivery.amount_lower.other                                [11, 28]
@@ -144,10 +144,10 @@ abstracts.total                                            108
 abstracts.no_harm_conclusion                               58
 abstracts.favourable_statement                             30
 abstracts.no_conclusion                                    2
-detect.final_analysis                                      83
+detect.final_analysis                                      82
 detect.stopped_for_deaths                                  26
-detect.interim                                             11
-detect.before_final                                        37
+detect.interim                                             12
+detect.before_final                                        38
 
 === 6. Capture-recapture ===
 chapman.inputs                                             [82, 76, 56]
@@ -175,13 +175,13 @@ pcurve.unexplained                                         {'n': 16, 'p<0.01': 4
 pcurve.explained                                           {'n': 53, 'p<0.01': 15, 'pct<0.01': 28.0, 'p<0.025': 31, 'pct<0.025': 58.0, 'stouffer_p': 0.01, 'binomial_p': 0.14}
 
 === 8. Reason for early stopping ===
-stop.none_reported                                         [51, 25]   # all, phase 3 tier
+stop.none_reported                                         [49, 24]   # all, phase 3 tier
 stop.ended_after_primary_analysis                          [7, 3]
-stop.early_any_reason                                      [62, 36]
+stop.early_any_reason                                      [64, 37]
 stop.worse_outcome                                         [40, 28]
 stop.worse_outcome_and_futility                            [7, 2]
 stop.futility_alone                                        [14, 6]
-stop.other_alone                                           [8, 2]
+stop.other_alone                                           [10, 3]
 stop.figS5_deaths_with_worse_outcome                       [26, 26]
 
 Checked 169 values against the manuscript: 169 match
