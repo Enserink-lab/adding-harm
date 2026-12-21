@@ -2,20 +2,20 @@
 
 Code and data to reproduce the statistics in
 
-> Randomized Cancer Trials in Which an Added Drug Worsened Outcomes: A Systematic Review.
+> Cancer trials in which an added drug worsened outcomes: a systematic review.
 
 The review identified 120 randomised trials in which adding a drug to an anticancer
 backbone worsened outcomes. This repository recomputes every statistic reported in
-the main text and the supplement from the supplementary tables (eTables).
+the main text and the Supplementary Material from the supplementary tables.
 
 ## What is here
 
 | Path | Content |
 |---|---|
-| `data/` | eTables 1–7 (Excel workbooks), as submitted |
+| `data/` | Supplementary Tables S1–S7 (Excel workbooks), as submitted |
 | `analysis/reproduce.py` | Recomputes all reported statistics |
 | `analysis/harmlib.py` | Table loading and small statistical helpers |
-| `analysis/expected.json` | The values reported in the manuscript and supplement |
+| `analysis/expected.json` | The values reported in the manuscript and Supplementary Material |
 | `results/` | Output of the last run (`numbers.json`, `console_output.txt`, two CSV files) |
 | `requirements.txt` | Package versions used |
 
@@ -37,14 +37,14 @@ Versions used: Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5, statsmod
 
 | Block | Where it is reported |
 |---|---|
-| 1. Included trials: tiers, narrow and broad, reasons for the broad label, patients, drug classes, backbones, patterns of harm, pretrial weaknesses | Results; Table 1; eMethods 3.4 and 3.6 |
-| 2. Hazard ratios, later estimates and the timeline | Figure 2; Figure 3A–B; eMethods 3.3 |
-| 3. Harmful trials per 1000 frame records, with Poisson regression for trend | Figure 3C; eMethods 3.2 |
-| 4. Blinded comparison: any sign, Mantel–Haenszel odds ratio, area under the curve, all 28 tests of individual signs with Bonferroni adjustment, narrow trials | Figure 4A–B; eMethods 2 |
-| 5. Backbone delivery, abstract reporting, how harm became apparent | eFigures 4–6 |
-| 6. Chapman capture–recapture estimate | eMethods 3.5 |
-| 7. Chance findings: share of phase 3 add-on trial reports that were harmful, number expected by chance, and the p-curve of the qualifying hazard ratios, including a post hoc split by whether the harm was explained | Results; eMethods 3.7 |
-| 8. Reason for early stopping: trials stopped, closed or unblinded early, by the reason stated in the report | eAppendix 6; eMethods 1.8; eTable 3 |
+| 1. Included trials: tiers, narrow and broad, reasons for the broad label, patients, drug classes, backbones, patterns of harm, pretrial weaknesses | Results; Table 1; Supplementary Methods S3.4 and S3.6 |
+| 2. Hazard ratios, later estimates and the timeline | Figure 3; Figure 4A–B; Supplementary Methods S3.3 |
+| 3. Harmful trials per 1000 frame records, with Poisson regression for trend | Figure 4C; Supplementary Methods S3.2 |
+| 4. Blinded comparison: any sign, Mantel–Haenszel odds ratio, area under the curve, all 28 tests of individual signs with Bonferroni adjustment, narrow trials | Figure 5A–B; Supplementary Methods S2 |
+| 5. Backbone delivery, abstract reporting, how harm became apparent | Supplementary Figures S3–S5 |
+| 6. Chapman capture–recapture estimate | Supplementary Methods S3.5 |
+| 7. Chance findings: share of phase 3 add-on trial reports that were harmful, number expected by chance, and the p-curve of the qualifying hazard ratios, including a post hoc split by whether the harm was explained | Results; Supplementary Methods S3.7 |
+| 8. Reason for early stopping: trials stopped, closed or unblinded early, by the reason stated in the report | Discussion; Supplementary Methods S1.8; Supplementary Table S3 |
 
 Notes on methods:
 
@@ -53,7 +53,7 @@ Notes on methods:
 - The area under the curve has a DeLong CI; a bootstrap with 100 000 resamples (seed 20261111) is run as a check.
 - z values for the p-curve are ln(HR) divided by the standard error recovered from the reported CI
   (`results/chance_z_values.csv` lists them).
-- The reasons for the broad label are read from the free-text column of eTable 3 with the rules
+- The reasons for the broad label are read from the free-text column of Supplementary Table S3 with the rules
   written out in `landscape()`.
 - The workbooks contain live Excel formulas. The script does not read them; it recomputes
   everything from the data columns.
@@ -63,22 +63,22 @@ Notes on methods:
 - **AI-assisted steps.** Searching, screening, extraction, blinded scoring and verification were
   done by language-model agents under written protocols. These steps cannot be rerun identically
   because the models change. Their protocols, instructions, logs and rulings are in the
-  supplement (eMethods 1 and 2 and the search logs), and their outputs are the
+  Supplementary Material (Supplementary Methods S1 and S2 and the search logs), and their outputs are the
   workbooks in `data/`.
-- **Figures.** The published figures were drawn from the source-data sheets in eTables 6 and 7
+- **Figures.** The published figures were drawn from the source-data sheets in Supplementary Tables S6 and S7
   and finished by hand. Plotting code is not included.
 
 ## Data dictionary
 
 Each workbook has a title row, a row of notes and then a header row. The main sheets are:
 
-- `eTable_3_included_trials.xlsx`: one row per included trial (qualifying result, inclusion basis,
+- `Table_S3_included_trials.xlsx`: one row per included trial (qualifying result, inclusion basis,
   evidence strength and the reason for a broad label, pattern of harm, pretrial evidence).
-- `eTable_4_blinded_warning_signs.xlsx`, sheet `Trials`: one row per scored design card
+- `Table_S4_blinded_warning_signs.xlsx`, sheet `Trials`: one row per scored design card
   (group, period, backbone and the seven warning signs scored `yes`, `possible`, `no` or `na`).
-- `eTable_6_source_data_figures.xlsx`: sheet `Trials` (master table), `Fig2 Forest` (hazard ratios
-  and CIs), `Fig3C Rate` (frame records and harmful trials by period).
-- `eTable_7_source_data_eFigures_4-6.xlsx`: backbone delivery, abstract coding and
+- `Table_S6_source_data_figures.xlsx`: sheet `Trials` (master table), `Fig3 Forest` (hazard ratios
+  and CIs), `Fig4C Rate` (frame records and harmful trials by period).
+- `Table_S7_source_data_Figures_S3-S5.xlsx`: backbone delivery, abstract coding and
   detection of harm.
 
 ## Licence
