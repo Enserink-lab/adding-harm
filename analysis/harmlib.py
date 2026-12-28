@@ -1,6 +1,6 @@
 """Shared helpers: table loading and small statistical functions.
 
-All inputs are the supplementary workbooks in ../data. Formula cells in those
+All inputs are the supporting workbooks (Tables S1-S7) in ../data. Formula cells in those
 workbooks are not read; every statistic is recomputed here from the raw columns.
 """
 from __future__ import annotations
